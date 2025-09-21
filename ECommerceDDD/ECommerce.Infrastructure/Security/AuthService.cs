@@ -5,6 +5,7 @@ using ECommerce.Application.DTOs;
 using ECommerce.Application.Interfaces;
 using ECommerce.Domain.Entities;
 using ECommerce.Domain.Repositories;
+using Microsoft.AspNetCore.Identity;
 
 
 
@@ -19,7 +20,7 @@ namespace ECommerce.Infrastructure.Security
         private readonly IRefreshTokenRepository _refreshTokens;
         private readonly IUnitOfWork _uow;
         private readonly JwtTokenService _jwt;
-        private readonly PasswordHasher<User> _hasher = new();
+        private readonly Microsoft.AspNetCore.Identity.PasswordHasher<User> _hasher = new();
         public AuthService(IUserRepository users, IRefreshTokenRepository refreshTokens, IUnitOfWork uow, JwtTokenService jwt)
         { _users = users; _refreshTokens = refreshTokens; _uow = uow; _jwt = jwt; }
 
